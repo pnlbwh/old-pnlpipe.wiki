@@ -64,3 +64,11 @@ pip install torch==1.10.2+cu111 torchvision==0.11.3+cu111 -f https://download.py
 pip install SimpleITK dipy==1.2.0 luigi plumbum sqlalchemy psutil
 ```
 
+---
+
+After successful building, add `conda activate pnlpipe3-cuda10` to the `pnlpipe3/bashrc3*` pertinent to pnl-predict. Log out and log back in and source this new `bashrc3*`. Now that you have the above environment sourced, run a three tests to confirm everything is working:
+
+```
+TBD
+```
+
