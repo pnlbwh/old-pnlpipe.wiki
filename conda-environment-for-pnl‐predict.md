@@ -22,7 +22,7 @@
 +-------------------------------+----------------------+----------------------+
 ```
 
-So we tried to build the above environment in pnl-predict. But `conda` fails to resolve all dependencies of the above recipe. So we followed a ramified approach of installing whatever builds as part of the recipe and installing the rest outside the recipe via `pip`. @RyanZurrin discovered that [CNN-Diffusion-MRIBrain-Segmentation/environment_gpu.yml)[https://github.com/pnlbwh/CNN-Diffusion-MRIBrain-Segmentation/blob/master/environment_gpu.yml] can be used as the new base recipe and pytorch for [HD-BET](https://github.com/MIC-DKFZ/HD-BET/blob/master/setup.py) can be installed on of it via `pip`. Tashrif adopted Ryan's idea as follows:
+So we tried to build the above environment in pnl-predict. But `conda` fails to resolve all dependencies of the above recipe. So we followed a ramified approach of installing whatever builds as part of the recipe and installing the rest outside the recipe via `pip`. [@RyanZurrin](https://github.com/RyanZurrin) discovered that [CNN-Diffusion-MRIBrain-Segmentation/environment_gpu.yml](https://github.com/pnlbwh/CNN-Diffusion-MRIBrain-Segmentation/blob/master/environment_gpu.yml) can be used as the new base recipe and pytorch for [HD-BET](https://github.com/MIC-DKFZ/HD-BET/blob/master/setup.py) can be installed on of it via `pip`. Tashrif adopted Ryan's idea as follows:
 
 #### Use the following recipe
 
