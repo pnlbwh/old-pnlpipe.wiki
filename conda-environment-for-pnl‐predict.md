@@ -70,9 +70,21 @@ After successful building, add `conda activate pnlpipe3-cuda10` to the `pnlpipe3
 
 1. Test eddy_cuda:
 
-> cd /path/to/sub-12345/ses-1/dwi/
+```bash
+cd /path/to/sub-12345/ses-1/dwi/
 
-> eddy_cuda10.2 --imain=sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.nii.gz --mask=sub-12345_ses-1_acq-AP_dir-107_desc-dwiXcUnCNNQc_mask.nii.gz --bvecs=sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.bvec --bvals=sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.bval --out=/tmp/eddy_corrected_output --acqp=/path/to/acqp.txt --index=/path/to/index.txt --data_is_shelled --repol --verbose
+eddy_cuda10.2 \
+    --imain=sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.nii.gz \
+    --mask=sub-12345_ses-1_acq-AP_dir-107_desc-dwiXcUnCNNQc_mask.nii.gz \
+    --bvecs=sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.bvec \
+    --bvals=sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.bval \
+    --out=/tmp/eddy_corrected_output \
+    --acqp=/path/to/acqp.txt \
+    --index=/path/to/index.txt \
+    --data_is_shelled \
+    --repol \
+    --verbose
+```
 
 
 2. Test HD-BET:
