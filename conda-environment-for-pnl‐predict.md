@@ -68,7 +68,27 @@ pip install SimpleITK dipy==1.2.0 luigi plumbum sqlalchemy psutil
 
 After successful building, add `conda activate pnlpipe3-cuda10` to the `pnlpipe3/bashrc3*` pertinent to pnl-predict. Log out and log back in and source this new `bashrc3*`. Now that you have the above environment sourced, run a three tests to confirm everything is working:
 
+1. Test Eddy CUDA:
+
+```bash
+eddy_cuda10.2 --imain=/path/to/sub-12345/ses-1/dwi/sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.nii.gz --mask=/path/to/sub-12345/ses-1/dwi/sub-12345_ses-1_acq-AP_dir-107_desc-dwiXcUnCNNQc_mask.nii.gz --bvecs=/path/to/sub-12345/ses-1/dwi/sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.bvec --bvals=/path/to/sub-12345/ses-1/dwi/sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.bval --out=/path/to/sub-12345/ses-1/dwi/eddy_corrected_output --acqp=/path/to/sub-12345/ses-1/dwi/acqp.txt --index=/path/to/sub-12345/ses-1/dwi/index.txt --data_is_shelled --repol --cnr_maps
 ```
-TBD
+
+2. Test HD-BET:
+
+```bash
+cd /path/to/sub-12345/ses-1/anat
+hd-bet -i sub-12345_ses-1_desc-Xc_T1w.nii.gz -o hd-bet -mode fast
 ```
+
+3. Test dwi_masking:
+
+```bash
+cd /path/to/sub-12345/ses-1/dwi
+dwi_masking.py -i caselist.txt -f /path/to/pnlpipe3/CNN-*/model_folder/
+```
+
+"sub-12345" and "ses-1" are placeholders; you should replace them with actual subject and session identifiers.
+
+Please replace `/path/to/` with the appropriate directory path for your setup.
 
