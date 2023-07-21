@@ -22,4 +22,45 @@
 +-------------------------------+----------------------+----------------------+
 ```
 
-So we tried to build the above environment in pnl-predict. But `conda` fails to resolve all dependencies of the above recipe. So we followed a ramified approach of installing whatever builds as part of the recipe and installing the rest outside the recipe via `pip`. 
+So we tried to build the above environment in pnl-predict. But `conda` fails to resolve all dependencies of the above recipe. So we followed a ramified approach of installing whatever builds as part of the recipe and installing the rest outside the recipe via `pip`. @RyanZurrin discovered that [CNN-Diffusion-MRIBrain-Segmentation/environment_gpu.yml)[https://github.com/pnlbwh/CNN-Diffusion-MRIBrain-Segmentation/blob/master/environment_gpu.yml] can be used as the new base recipe and pytorch for [HD-BET](https://github.com/MIC-DKFZ/HD-BET/blob/master/setup.py) can be installed on of it via `pip`. Tashrif adopted Ryan's idea as follows:
+
+1. Use the following recipe
+
+```yaml
+name: pnlpipe3-cuda10
+
+channels:
+    - conda-forge
+    
+dependencies:
+    - python==3.6
+    - tensorflow-gpu==1.12.0
+    - cudatoolkit==9.0
+    - cudnn==7.6.0
+    - keras==2.2.4
+    - nibabel>=2.2.1
+    - pip
+    - pip:
+        - ipython
+        - prompt-toolkit==2.0.1
+        - gputil
+        - scikit-image==0.16.2
+        - git+https://github.com/pnlbwh/conversion.git
+```
+
+```bash
+conda env create -f above_recipe.yaml
+conda activate pnlpipe3-cuda10
+```
+
+
+2. Install pytorch and other requirements
+
+```bash
+# Ryan discovered the use of -f and the link following
+pip install torch==1.10.2+cu111 torchvision==0.11.3+cu111 -f https://download.pytorch.org/whl/torch_stable.html
+
+# these are pnlNipype's requirement
+pip install SimpleITK dipy==1.2.0 luigi plumbum sqlalchemy psutil
+```
+
