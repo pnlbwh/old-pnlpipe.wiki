@@ -68,7 +68,7 @@ pip install SimpleITK dipy==1.2.0 luigi plumbum sqlalchemy psutil
 
 After successful building, add `conda activate pnlpipe3-cuda10` to the `pnlpipe3/bashrc3*` pertinent to pnl-predict. Log out and log back in and source this new `bashrc3*`. Now that you have the above environment sourced, run a three tests to confirm everything is working:
 
-1. Test Eddy CUDA:
+1. Test eddy_cuda:
 
 ```bash
 eddy_cuda10.2 --imain=/path/to/sub-12345/ses-1/dwi/sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.nii.gz --mask=/path/to/sub-12345/ses-1/dwi/sub-12345_ses-1_acq-AP_dir-107_desc-dwiXcUnCNNQc_mask.nii.gz --bvecs=/path/to/sub-12345/ses-1/dwi/sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.bvec --bvals=/path/to/sub-12345/ses-1/dwi/sub-12345_ses-1_acq-AP_dir-107_desc-Xc_dwi.bval --out=/path/to/sub-12345/ses-1/dwi/eddy_corrected_output --acqp=/path/to/sub-12345/ses-1/dwi/acqp.txt --index=/path/to/sub-12345/ses-1/dwi/index.txt --data_is_shelled --repol --cnr_maps
