@@ -61,7 +61,7 @@ conda activate pnlpipe3-cuda10
 pip install torch==1.10.2+cu111 torchvision==0.11.3+cu111 -f https://download.pytorch.org/whl/torch_stable.html
 
 # these are pnlNipype's requirement
-pip install SimpleITK dipy==1.2.0 luigi plumbum sqlalchemy psutil
+pip install SimpleITK dipy==1.2.0 luigi==3.0.3 plumbum sqlalchemy psutil
 ```
 
 ---
